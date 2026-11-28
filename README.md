@@ -1,4 +1,4 @@
-<h1 align="center">Chào 👋, mình là QuanLeHoang</h1>
+<h1 align="center">Chào 👋, mình là Lê Hoàng Quân</h1>
 <h3 align="center">Một học sinh chuyền về C++ và nghiên cứu viên An ninh mạng 🛡️</h3>
 
 <p align="left">
