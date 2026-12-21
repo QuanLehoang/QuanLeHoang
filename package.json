@@ -1,0 +1,6 @@
+﻿{
+  "name":"quanlehoang-profile","version":"1.0.0","private":true,"type":"module",
+  "scripts":{"fetch":"node profile/fetch.mjs","render":"node profile/render.mjs","validate":"node profile/validate.mjs","preview":"node profile/preview.mjs","test":"npm run render && npm run validate"},
+  "dependencies":{"sharp":"0.35.6","simple-icons":"16.41.0"}
+}
+

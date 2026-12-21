@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+    width="1200" height="360"
+    viewBox="0 0 1200 360">
+    <style>
+      text {
+        font-family: 'JetBrains Mono', monospace;
+      }
+      .pixel {
+        animation: appear 1.2s ease both;
+      }
+      @keyframes appear {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pixel { animation: none; }
+      }
+    </style>
+    <rect x="1" y="1" width="1198" height="358"
+      rx="12" fill="#FBF3EC" stroke="#EAD3CC"/>
+    <text x="36" y="48" font-size="22"
+      font-weight="bold" fill="#E1141A">04 / SELECTED PROJECTS</text>
+    
+      <rect x="40" y="100" width="535" height="95"
+        rx="8" fill="#F1E2DD" stroke="#EAD3CC"/>
+      <text x="58" y="130" font-size="17"
+    fill="#1E0B0C">Phan Mem Chan Game</text>
+      <text x="58" y="154" font-size="11"
+        fill="#7A5E5A">Phần mềm quản lý và kiểm soát ứng dụng trên máy tính phòng tin học.</text>
+      <text x="58" y="177" font-size="11"
+        fill="#E1141A">Rust / Desktop App / Management</text>
+    
+      <rect x="605" y="100" width="535" height="95"
+        rx="8" fill="#F1E2DD" stroke="#EAD3CC"/>
+      <text x="623" y="130" font-size="17"
+    fill="#1E0B0C">Code Dao</text>
+      <text x="623" y="154" font-size="11"
+        fill="#7A5E5A">Dự án chia sẻ và lưu trữ các chương trình, mã nguồn lập trình.</text>
+      <text x="623" y="177" font-size="11"
+        fill="#E1141A">C++ / Programming / Algorithms</text>
+    
+      <rect x="40" y="220" width="535" height="95"
+        rx="8" fill="#F1E2DD" stroke="#EAD3CC"/>
+      <text x="58" y="250" font-size="17"
+    fill="#1E0B0C">Quoc Khanh Website</text>
+      <text x="58" y="274" font-size="11"
+        fill="#7A5E5A">Website kỷ niệm Quốc khánh Việt Nam với giao diện tương tác hiện đại.</text>
+      <text x="58" y="297" font-size="11"
+        fill="#E1141A">React / Vite / Tailwind CSS</text>
+    
+      <rect x="605" y="220" width="535" height="95"
+        rx="8" fill="#F1E2DD" stroke="#EAD3CC"/>
+      <text x="623" y="250" font-size="17"
+    fill="#1E0B0C">Ho Chi Minh Birthday</text>
+      <text x="623" y="274" font-size="11"
+        fill="#7A5E5A">Website kỷ niệm ngày sinh Chủ tịch Hồ Chí Minh, kết hợp hình ảnh và tư liệu</text>
+      <text x="623" y="297" font-size="11"
+        fill="#E1141A">React / Firebase / Tailwind CSS</text>
+    
+  </svg>

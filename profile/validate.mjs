@@ -1,0 +1,2 @@
+﻿import fs from 'node:fs/promises'; import path from 'node:path';
+const dir=path.join(process.cwd(),'profile/cards'); const files=(await fs.readdir(dir)).filter(x=>x.endsWith('.svg')); for(const f of files){const s=await fs.readFile(path.join(dir,f),'utf8'); if(!/^<svg[\s>]/.test(s)||!s.includes('</svg>')) throw new Error(`Invalid SVG: ${f}`); if((s.match(/<a\b/g)||[]).length !== (s.match(/<\/a>/g)||[]).length) throw new Error(`Unbalanced links: ${f}`)} console.log(`Validated ${files.length} SVG files.`);
