@@ -1,4 +1,143 @@
-﻿import fs from 'node:fs/promises'; import path from 'node:path';
-const out=path.join(process.cwd(),'profile/data'); await fs.mkdir(out,{recursive:true}); const token=process.env.GITHUB_TOKEN;
-if(!token){await fs.writeFile(path.join(out,'github.json'),JSON.stringify({sample:true,reason:'GITHUB_TOKEN is not set'},null,2)); console.log('GITHUB_TOKEN is not set; skipped API fetch.'); process.exit(0)}
-const query='query($login:String!){user(login:$login){followers{totalCount}repositories(first:100,ownerAffiliations:OWNER){totalCount,nodes{stargazerCount}}pullRequests(first:1){totalCount}issues(first:1){totalCount}contributionsCollection{contributionCalendar{totalContributions}}}}'; const res=await fetch('https://api.github.com/graphql',{method:'POST',headers:{Authorization:`bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({query,variables:{login:'QuanLehoang'}})}); const j=await res.json(); if(!res.ok||j.errors){console.error('GitHub API error:',j.errors?.[0]?.message||res.statusText); await fs.writeFile(path.join(out,'github.json'),JSON.stringify({sample:true,error:'GitHub API request failed'},null,2)); process.exitCode=1;} else {const u=j.data.user; await fs.writeFile(path.join(out,'github.json'),JSON.stringify({sample:false,followers:u.followers.totalCount,repos:u.repositories.totalCount,stars:u.repositories.nodes.reduce((n,r)=>n+r.stargazerCount,0),pullRequests:u.pullRequests.totalCount,issues:u.issues.totalCount,contributions:u.contributionsCollection.contributionCalendar.totalContributions},null,2)); console.log('Fetched GitHub data safely.');}
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+const root = process.cwd();
+const configPath = path.join(root, 'profile/config.json');
+const outDir = path.join(root, 'profile/data');
+const outFile = path.join(outDir, 'github.json');
+
+const token = process.env.GITHUB_TOKEN?.trim();
+if (!token) {
+  console.log('GITHUB_TOKEN is not set; skipping GitHub GraphQL fetch.');
+  process.exit(0);
+}
+
+const configRaw = await fs.readFile(configPath, 'utf8');
+const config = JSON.parse(configRaw.replace(/^\uFEFF/, ''));
+const login = config.profile?.username;
+if (!login) {
+  console.error('Missing profile.username in profile/config.json');
+  process.exit(1);
+}
+
+const query = `
+  query($login: String!) {
+    user(login: $login) {
+      login
+      followers {
+        totalCount
+      }
+      pullRequests(first: 1) {
+        totalCount
+      }
+      issues(first: 1) {
+        totalCount
+      }
+      repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+        totalCount
+        nodes {
+          name
+          stargazerCount
+          primaryLanguage {
+            name
+            color
+          }
+          languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+            edges {
+              size
+              node {
+                name
+                color
+              }
+            }
+          }
+        }
+      }
+      contributionsCollection {
+        totalCommitContributions
+        totalPullRequestContributions
+        totalIssueContributions
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              date
+              contributionCount
+              weekday
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+const response = await fetch('https://api.github.com/graphql', {
+  method: 'POST',
+  headers: {
+    Authorization: `bearer ${token}`,
+    'Content-Type': 'application/json',
+    'User-Agent': 'quanlehoang-profile-cards',
+  },
+  body: JSON.stringify({ query, variables: { login } }),
+});
+
+const payload = await response.json();
+if (!response.ok || payload.errors || !payload.data?.user) {
+  const message =
+    payload.errors?.[0]?.message ||
+    payload.message ||
+    `${response.status} ${response.statusText}`;
+  console.error('GitHub GraphQL API error:', message);
+  process.exit(1);
+}
+
+const user = payload.data.user;
+const repos = user.repositories.nodes || [];
+const stars = repos.reduce((sum, repo) => sum + (repo.stargazerCount || 0), 0);
+
+const languageMap = new Map();
+const repoLanguages = {};
+
+for (const repo of repos) {
+  if (repo.primaryLanguage) {
+    repoLanguages[repo.name.toLowerCase()] = {
+      name: repo.primaryLanguage.name,
+      color: repo.primaryLanguage.color,
+    };
+  }
+  for (const edge of repo.languages?.edges || []) {
+    const langName = edge.node?.name;
+    if (!langName) continue;
+    const prev = languageMap.get(langName) || {
+      name: langName,
+      size: 0,
+      color: edge.node.color || null,
+    };
+    prev.size += edge.size || 0;
+    languageMap.set(langName, prev);
+  }
+}
+
+const languages = [...languageMap.values()].sort((a, b) => b.size - a.size);
+
+const output = {
+  sample: false,
+  fetchedAt: new Date().toISOString(),
+  username: user.login,
+  followers: user.followers?.totalCount ?? 0,
+  repos: user.repositories?.totalCount ?? repos.length,
+  stars,
+  commits: user.contributionsCollection?.totalCommitContributions ?? 0,
+  pullRequests: user.pullRequests?.totalCount ?? 0,
+  issues: user.issues?.totalCount ?? 0,
+  languages,
+  repoLanguages,
+  calendar: user.contributionsCollection?.contributionCalendar ?? {
+    totalContributions: 0,
+    weeks: [],
+  },
+};
+await fs.mkdir(outDir, { recursive: true });
+await fs.writeFile(outFile, `${JSON.stringify(output, null, 2)}\n`, 'utf8');
+console.log(`Saved GitHub data for ${user.login} to profile/data/github.json.`);

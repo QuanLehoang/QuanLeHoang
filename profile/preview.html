@@ -1,1 +1,134 @@
-<!doctype html><meta charset="utf-8"><title>QuanleHoang cards preview</title><style>body{margin:0;background:#ddd;font-family:monospace}.theme{width:1280px;margin:24px auto;padding:20px;background:#fff}.dark{background:#1b1011}img{display:block;width:100%;margin:12px 0}.half{display:flex;gap:2%}.half img{width:49%}</style><div class="theme"><img src="cards/header-light.svg" alt="header light"><img src="cards/about-light.svg" alt="about light"><img src="cards/stack-light.svg" alt="stack light"><div class="half"><img src="cards/stats-light.svg" alt="stats light"><img src="cards/languages-light.svg" alt="languages light"></div><img src="cards/streak-light.svg" alt="streak light"><img src="cards/project-1-light.svg" alt="project-1 light"><img src="cards/project-2-light.svg" alt="project-2 light"><img src="cards/project-3-light.svg" alt="project-3 light"><img src="cards/project-4-light.svg" alt="project-4 light"><img src="cards/socials-light.svg" alt="socials light"><img src="cards/footer-light.svg" alt="footer light"></div><div class="theme dark"><img src="cards/header-dark.svg" alt="header dark"><img src="cards/about-dark.svg" alt="about dark"><img src="cards/stack-dark.svg" alt="stack dark"><div class="half"><img src="cards/stats-dark.svg" alt="stats dark"><img src="cards/languages-dark.svg" alt="languages dark"></div><img src="cards/streak-dark.svg" alt="streak dark"><img src="cards/project-1-dark.svg" alt="project-1 dark"><img src="cards/project-2-dark.svg" alt="project-2 dark"><img src="cards/project-3-dark.svg" alt="project-3 dark"><img src="cards/project-4-dark.svg" alt="project-4 dark"><img src="cards/socials-dark.svg" alt="socials dark"><img src="cards/footer-dark.svg" alt="footer dark"></div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuanleHoang — GitHub README Cards Preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: #e9ecef;
+      color: #1f2328;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    .toolbar {
+      max-width: 1840px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 18px;
+      background: #ffffff;
+      border: 1px solid #d0d7de;
+      border-radius: 10px;
+    }
+    .toolbar h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .toolbar .meta {
+      font-size: 13px;
+      color: #656d76;
+    }
+    .grid {
+      max-width: 1840px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(896px, 896px));
+      justify-content: center;
+      gap: 28px;
+    }
+    .gh-frame {
+      width: 896px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #d0d7de;
+      background: #ffffff;
+    }
+    .gh-frame.dark {
+      background: #0d1117;
+      border-color: #30363d;
+      color: #e6edf3;
+    }
+    .gh-bar {
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      border-bottom: 1px solid #d0d7de;
+      background: #f6f8fa;
+      display: flex;
+      justify-content: space-between;
+    }
+    .gh-frame.dark .gh-bar {
+      background: #161b22;
+      border-bottom-color: #30363d;
+    }
+    .readme {
+      padding: 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    img { display: block; height: auto; }
+    .w100 { width: 100%; }
+    .row-2 {
+      display: flex;
+      justify-content: center;
+      gap: 2%;
+    }
+    .row-2 > .w49,
+    .row-2 > a {
+      width: 49%;
+      display: block;
+    }
+    .row-4 {
+      display: flex;
+      justify-content: center;
+      gap: 2.66%;
+    }
+    .row-4 > a {
+      width: 23%;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <h1>QuanleHoang — Animated Profile Cards Preview</h1>
+    <span class="meta">GitHub README width: 896px · Light &amp; Dark side-by-side</span>
+  </div>
+  <div class="grid">
+    <section class="gh-frame light">
+      <div class="gh-bar"><span>README.md — Light mode</span><span>896px</span></div>
+      <div class="readme"><img class="w100" src="./cards/header-light.svg" alt="QuanleHoang profile header">
+<img class="w100" src="./cards/about-light.svg" alt="About QuanleHoang">
+<img class="w100" src="./cards/stack-light.svg" alt="Tech stack">
+<div class="row-2"><img class="w49" src="./cards/stats-light.svg" alt="GitHub stats"><img class="w49" src="./cards/languages-light.svg" alt="Most used languages"></div>
+<img class="w100" src="./cards/streak-light.svg" alt="Contribution streak">
+<img class="w100" src="./cards/projects-light.svg" alt="Featured projects">
+<div class="row-2"><a href="https://github.com/QuanLehoang/phanmemchangamephongtinhoc" target="_blank" rel="noreferrer"><img class="w100" src="./cards/project-1-light.svg" alt="Phan Mem Chan Game"></a><a href="https://github.com/QuanLehoang/code_dao" target="_blank" rel="noreferrer"><img class="w100" src="./cards/project-2-light.svg" alt="Code Dao"></a></div>
+<div class="row-2"><a href="https://github.com/QuanLehoang/quoc-khanh-website" target="_blank" rel="noreferrer"><img class="w100" src="./cards/project-3-light.svg" alt="Quoc Khanh Website"></a><a href="https://github.com/QuanLehoang/Kiniemngaysinhchutichhcm.com" target="_blank" rel="noreferrer"><img class="w100" src="./cards/project-4-light.svg" alt="Ho Chi Minh Birthday"></a></div>
+<div class="row-4"><a href="https://www.instagram.com/quan_le_1908/" target="_blank" rel="noreferrer"><img class="w100" src="./cards/link-1-light.svg" alt="Instagram"></a><a href="https://github.com/QuanLehoang" target="_blank" rel="noreferrer"><img class="w100" src="./cards/link-2-light.svg" alt="GitHub"></a><a href="https://www.tiktok.com/@quanle_284" target="_blank" rel="noreferrer"><img class="w100" src="./cards/link-3-light.svg" alt="TikTok"></a><a href="https://www.facebook.com/quan.le.51371/" target="_blank" rel="noreferrer"><img class="w100" src="./cards/link-4-light.svg" alt="Facebook"></a></div>
+<img class="w100" src="./cards/footer-light.svg" alt="git push origin main"></div>
+    </section>
+    <section class="gh-frame dark">
+      <div class="gh-bar"><span>README.md — Dark mode</span><span>896px</span></div>
+      <div class="readme"><img class="w100" src="./cards/header-dark.svg" alt="QuanleHoang profile header">
+<img class="w100" src="./cards/about-dark.svg" alt="About QuanleHoang">
+<img class="w100" src="./cards/stack-dark.svg" alt="Tech stack">
+<div class="row-2"><img class="w49" src="./cards/stats-dark.svg" alt="GitHub stats"><img class="w49" src="./cards/languages-dark.svg" alt="Most used languages"></div>
+<img class="w100" src="./cards/streak-dark.svg" alt="Contribution streak">
+<img class="w100" src="./cards/projects-dark.svg" alt="Featured projects">
+<div class="row-2"><a href="https://github.com/QuanLehoang/phanmemchangamephongtinhoc" target="_blank" rel="noreferrer"><img class="w100" src="./cards/project-1-dark.svg" alt="Phan Mem Chan Game"></a><a href="https://github.com/QuanLehoang/code_dao" target="_blank" rel="noreferrer"><img class="w100" src="./cards/project-2-dark.svg" alt="Code Dao"></a></div>
+<div class="row-2"><a href="https://github.com/QuanLehoang/quoc-khanh-website" target="_blank" rel="noreferrer"><img class="w100" src="./cards/project-3-dark.svg" alt="Quoc Khanh Website"></a><a href="https://github.com/QuanLehoang/Kiniemngaysinhchutichhcm.com" target="_blank" rel="noreferrer"><img class="w100" src="./cards/project-4-dark.svg" alt="Ho Chi Minh Birthday"></a></div>
+<div class="row-4"><a href="https://www.instagram.com/quan_le_1908/" target="_blank" rel="noreferrer"><img class="w100" src="./cards/link-1-dark.svg" alt="Instagram"></a><a href="https://github.com/QuanLehoang" target="_blank" rel="noreferrer"><img class="w100" src="./cards/link-2-dark.svg" alt="GitHub"></a><a href="https://www.tiktok.com/@quanle_284" target="_blank" rel="noreferrer"><img class="w100" src="./cards/link-3-dark.svg" alt="TikTok"></a><a href="https://www.facebook.com/quan.le.51371/" target="_blank" rel="noreferrer"><img class="w100" src="./cards/link-4-dark.svg" alt="Facebook"></a></div>
+<img class="w100" src="./cards/footer-dark.svg" alt="git push origin main"></div>
+    </section>
+  </div>
+</body>
+</html>
